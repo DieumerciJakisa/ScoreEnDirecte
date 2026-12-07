@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAC Score - Table de marque</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="entete">
+        <div class="logo">UAC <span>Table de marque</span></div>
+        <a href="/" target="_blank" class="lien-public">Voir la page publique</a>
+    </header>
+    <main class="contenu">
+        <section id="connexion" class="carte etroite">
+            <h2>Accès réservé</h2>
+            <p>Entrer le code de la table de marque</p>
+            <form id="form-code">
+                <input type="password" name="code" id="code" placeholder="Code administrateur" required>
+                <button type="submit" class="bouton principal">Entrer</button>
+            </form>
+            <p id="erreur-code" class="erreur"></p>
+        </section>
+
+        <section id="tableau-bord" class="cachee">
+            <div class="colonnes">
+                <div>
+                    <div class="carte">
+                        <h2>Programmer un match</h2>
+                        <form id="form-match" class="formulaire">
+                            <label for="dom">Equipe à domicile <select name="dom" id="dom" required></select></label>
+                            <label for="ext">Equipe Exterieure <select name="ext" id="ext" required></select></label>
+                            <label for="lieu">Lieu <input type="text" name="lieu" id="lieu" value="Terrain de l'UAC"></label>
+                            <label for="date">Date et Heure <input type="datetime-local" name="date" id="date" required></label>
+                            <button type="submit" class="bouton principal">Programmer</button>
+                        </form>
+                    </div>
+                    <div class="carte">
+                        <h2>Ajouter une Equipe</h2>
+                        <form id="form-equipe" class="formulaire">
+                            <label for="nom-equipe">Nom <input type="text" name="nom-equipe" id="nom-equipe" placeholder="Ex: M1 RSI" required></label>
+                            <label for="sigle">Sigle <input type="text" name="sigle" id="sigle" maxlength="8" placeholder="Ex: M1RSI" required></label>
+                            <label for="couleur">Couleur <input type="color" name="couleur" id="couleur" value="#1d4e89"></label>
+                            <button type="submit" class="bouton">Ajouter</button>
+                        </form>
+                    </div>
+                    <div class="carte">
+                        <h2>Matchs</h2>
+                        <div id="list-admin" class="list"></div>
+                    </div>
+                </div>
+                <div id="pilotage" class="detail vide">Choisir un match à gauche pour piloter</div>
+            </div>
+            <p id="message" class="message"></p>
+        </section>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/commun.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
